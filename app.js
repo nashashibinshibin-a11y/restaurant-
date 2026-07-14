@@ -151,7 +151,7 @@ function initPreloaderAndIntro() {
 
   function drawFrame(index) {
     const img = images[index];
-    if (img) {
+    if (img && img.naturalWidth > 0 && img.naturalHeight > 0) {
       drawImageProp(ctx, img, 0, 0, canvas.width, canvas.height);
     }
   }
