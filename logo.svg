@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 120" width="100%" height="100%">
+  <defs>
+    <!-- Premium Metallic Gold Gradient -->
+    <linearGradient id="royalGold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#9E7B54" />
+      <stop offset="30%" stop-color="#C5A880" />
+      <stop offset="50%" stop-color="#EADAB9" />
+      <stop offset="70%" stop-color="#C5A880" />
+      <stop offset="100%" stop-color="#83623C" />
+    </linearGradient>
+    <filter id="goldGlow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="2" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&amp;family=Montserrat:wght@300;400;500&amp;display=swap');
+      .logo-monogram {
+        font-family: 'Cormorant Garamond', 'Cinzel', serif;
+        font-weight: 300;
+        font-size: 38px;
+        text-anchor: middle;
+        fill: url(#royalGold);
+      }
+      .logo-brand-title {
+        font-family: 'Cormorant Garamond', 'Cinzel', serif;
+        font-weight: 300;
+        font-size: 25px;
+        letter-spacing: 6px;
+        fill: url(#royalGold);
+      }
+      .logo-brand-subtitle {
+        font-family: 'Montserrat', sans-serif;
+        font-weight: 400;
+        font-size: 8.5px;
+        letter-spacing: 5px;
+        fill: #a89a8a;
+        opacity: 0.8;
+      }
+    </style>
+  </defs>
+
+  <!-- Left Emblem: Interlocking Geometric Octagram with Crown and Monogram S -->
+  <g transform="translate(10, 0)">
+    <!-- Crown on top of the emblem -->
+    <path d="M 48,20 L 44,8 L 52,13 L 60,6 L 68,13 L 76,8 L 72,20 Z" fill="url(#royalGold)" />
+    <circle cx="44" cy="7" r="1.5" fill="url(#royalGold)" />
+    <circle cx="60" cy="5" r="1.5" fill="url(#royalGold)" />
+    <circle cx="76" cy="7" r="1.5" fill="url(#royalGold)" />
+
+    <!-- Outer delicate star wheel -->
+    <circle cx="60" cy="60" r="45" fill="none" stroke="url(#royalGold)" stroke-width="1" stroke-dasharray="2 3" opacity="0.7"/>
+    
+    <!-- Outer solid circle -->
+    <circle cx="60" cy="60" r="40" fill="none" stroke="url(#royalGold)" stroke-width="1.5" />
+    
+    <!-- Inner Octagram (Two interlocking squares) -->
+    <rect x="35" y="35" width="50" height="50" fill="none" stroke="url(#royalGold)" stroke-width="1.5" transform="rotate(0 60 60)" />
+    <rect x="35" y="35" width="50" height="50" fill="none" stroke="url(#royalGold)" stroke-width="1.5" transform="rotate(45 60 60)" opacity="0.9" />
+    
+    <!-- Inner circle -->
+    <circle cx="60" cy="60" r="22" fill="none" stroke="url(#royalGold)" stroke-width="1" />
+
+    <!-- Stylized Monogram S inside -->
+    <text x="60" y="72" class="logo-monogram" filter="url(#goldGlow)">S</text>
+  </g>
+
+  <!-- Right Typography Group (Stacked to match reference image) -->
+  <g transform="translate(125, 0)">
+    <!-- SULTAN'S -->
+    <text x="0" y="48" class="logo-brand-title" filter="url(#goldGlow)">SULTAN'S</text>
+    <!-- FEAST -->
+    <text x="0" y="76" class="logo-brand-title" filter="url(#goldGlow)">FEAST</text>
+    
+    <!-- Subtitle -->
+    <text x="2" y="98" class="logo-brand-subtitle">ARABIAN GASTRONOMY</text>
+  </g>
+</svg>

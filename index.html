@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Immerse yourself in the culinary heritage of Sultan's Feast. Experience authentic charcoal-cooked mandi, slow-roasted lamb, and premium Middle Eastern hospitality.">
+  <title>Sultan's Feast | Luxury Arabian Mandi & Gastronomy</title>
+  
+  <!-- FontAwesome Icons for UI Elements -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Custom Stylesheets -->
+  <link rel="stylesheet" href="styles.css">
+  
+  <!-- Browser Favicon -->
+  <link rel="icon" type="image/png" href="logo.png">
+</head>
+<body>
+
+  <!-- Custom Cursor (Subtle luxury feedback) -->
+  <!-- Controlled by JavaScript -->
+
+  <!-- Atmospheric Cinematic Preloader -->
+  <div id="preloader">
+    <div class="preloader-logo">
+      <img src="logo.png" alt="Sultan's Feast Logo">
+    </div>
+    <div class="preloader-bar">
+      <div class="preloader-progress"></div>
+    </div>
+  </div>
+
+  <!-- Background Gradients & Ambient Glow -->
+  <div class="ambient-glow glow-hero"></div>
+  <div class="ambient-glow glow-story"></div>
+  <div class="ambient-glow glow-experience"></div>
+  <div class="geometric-pattern"></div>
+  <div class="bg-vignette"></div>
+
+  <!-- Navigation Header (Fades in after intro animation) -->
+  <header class="intro-hidden">
+    <div class="logo-container">
+      <a href="#home" id="nav-logo" aria-label="Sultan's Feast Home" class="brand-logo-link">
+        <div class="brand-logo-horizontal">
+          <img src="logo_emblem.png" class="brand-emblem" alt="Sultan's Feast Emblem">
+          <img src="logo_wordmark.png" class="brand-wordmark" alt="Sultan's Feast Wordmark">
+        </div>
+      </a>
+    </div>
+    
+    <nav id="navbar">
+      <ul>
+        <li><a href="#home" class="nav-link-active" id="nav-link-home">Home</a></li>
+        <li><a href="#story" id="nav-link-about">About Us</a></li>
+        <li><a href="#menu" id="nav-link-menu">Menu</a></li>
+        <li><a href="#experience" id="nav-link-experience">Experience</a></li>
+        <li><a href="#gallery" id="nav-link-gallery">Gallery</a></li>
+        <li><a href="#reserve" id="nav-link-contact">Contact Us</a></li>
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      <a href="#reserve" class="btn-outline-gold btn-header-reserve" id="header-reserve-btn">RESERVE A TABLE &nbsp; <span class="btn-diamond">✦</span></a>
+      <button class="menu-toggle" id="menu-toggle-btn" aria-label="Open Navigation Menu">
+        <i class="fas fa-bars"></i>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Content Canopy -->
+  <main>
+    
+    <!-- Cinematic Scroll-Scrubbing Hero Container -->
+    <div class="hero-scroll-container" id="home">
+      <div class="hero-sticky-container">
+        <canvas id="hero-canvas"></canvas>
+        
+        <div class="hero-content-overlay" id="hero-overlay">
+          <div class="hero-content">
+            <div class="hero-eyebrow-container">
+              <span class="hero-subtitle">THE ART OF ARABIAN GASTRONOMY</span>
+              <div class="eyebrow-divider">
+                <span class="divider-line"></span>
+                <span class="divider-diamond"></span>
+                <span class="divider-line"></span>
+              </div>
+            </div>
+            <h1 class="hero-title text-gold">The King's<br>Feast Awaits.</h1>
+            <p class="hero-desc">Slow-charcoal roasted mandi, fragrant basmati rice, and centuries of Arabian culinary tradition, elevated through timeless hospitality.</p>
+            <div class="hero-buttons">
+              <a href="#menu" class="btn-gold btn-rect" id="hero-menu-btn">EXPLORE MENU &nbsp; <span class="btn-arrow">→</span></a>
+              <a href="#reserve" class="btn-outline btn-rect" id="hero-booking-btn">RESERVE A TABLE &nbsp; <span class="btn-diamond">✦</span></a>
+            </div>
+          </div>
+
+          <div class="scroll-indicator" id="scroll-indicator-element">
+            <span class="scroll-text">SCROLL</span>
+            <div class="scroll-line"></div>
+            <span class="scroll-diamond">✦</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Our Story Section -->
+    <section id="story">
+      <div class="story-layout">
+        
+        <div class="story-text">
+          <span class="section-subtitle reveal">Heritage & Philosophy</span>
+          <h2 class="section-title title-royal line-reveal-wrapper reveal"><span class="line-reveal">OUR STORY</span></h2>
+          <div class="section-line-divider reveal"></div>
+          
+          <p class="reveal" style="margin-top: 40px;">Sultan's Feast is born from a desire to revive the ancient, legendary banquets of Middle Eastern royalty. We approach gastronomy not just as sustenance, but as a rich cultural dialogue—where every spice narrates a history and every fire tells a story.</p>
+          
+          <blockquote class="story-quote reveal">
+            "Authenticity is not simply replicated; it is honored through patience, craftsmanship, and pure elements."
+          </blockquote>
+          
+          <p class="reveal">Our kitchen preserves the traditional pit-cooking methods of the Arabian desert. Underneath our floor chambers lie brick ovens heated only by local oak coals, cooking meats for hours until they absorb the deep, rustic flavor of the wood fire. We carry this heritage forward, marrying timeless methods with premium hospitality.</p>
+        </div>
+
+        <div class="story-visual reveal">
+          <div class="story-frame">
+            <img src="dish_lamb.png" alt="Sultan's Feast Culinary Heritage" class="story-image">
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Signature Mandi Section (Immersive Large Layouts) -->
+    <section id="menu" class="signature-section">
+      <div class="section-header reveal">
+        <span class="section-subtitle">Featured Culinary Masterpieces</span>
+        <h2 class="section-title title-royal line-reveal-wrapper"><span class="line-reveal">SIGNATURE MANDI</span></h2>
+        <div class="section-line-divider"></div>
+      </div>
+
+      <div class="signature-container">
+        
+        <!-- Showcase 1: Royal Lamb Mandi -->
+        <div class="signature-row reveal">
+          <div class="signature-img-wrapper">
+            <img src="dish_lamb.png" alt="Royal Lamb Mandi" class="signature-img">
+          </div>
+          <div class="signature-content">
+            <span class="signature-badge">Signature Special</span>
+            <h3 class="signature-title text-gold">Royal Lamb Mandi</h3>
+            <p class="signature-desc">Six-hour slow roasted Australian lamb shoulder cooked over charcoal coals. Served over saffron-smoked basmati rice, decorated with toasted almonds, cashews, and pine nuts. Paired with fresh house tomato sahawek salsa.</p>
+            
+            <div class="signature-meta">
+              <div class="signature-meta-item">
+                <span>Cooking Method</span>
+                <p>6 Hours Slow Smoked</p>
+              </div>
+              <div class="signature-meta-item">
+                <span>Spice Profile</span>
+                <p>Mild & Warm Aromatic</p>
+              </div>
+            </div>
+            
+            <div style="margin-top: 40px;">
+              <button class="btn-outline btn-details" data-dish-id="lamb_mandi" id="details-lamb-mandi">Discover Details</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Showcase 2: Smoky Charcoal Chicken Mandi -->
+        <div class="signature-row reveal">
+          <div class="signature-img-wrapper">
+            <img src="dish_chicken.png" alt="Smoky Charcoal Chicken Mandi" class="signature-img">
+          </div>
+          <div class="signature-content">
+            <span class="signature-badge">Traditional Classic</span>
+            <h3 class="signature-title text-gold">Charcoal Chicken Mandi</h3>
+            <p class="signature-desc">Tender spring chicken dry-rubbed in zesty lime, cardamom, and fresh coriander spices, roasted suspended over glowing oak embers inside our clay pit oven. Served over gold long-grain smoked basmati rice and house garlic toum.</p>
+            
+            <div class="signature-meta">
+              <div class="signature-meta-item">
+                <span>Preparation</span>
+                <p>Wood-fired Grill Pit</p>
+              </div>
+              <div class="signature-meta-item">
+                <span>Portioning</span>
+                <p>Serves 1-2 Persons</p>
+              </div>
+            </div>
+            
+            <div style="margin-top: 40px;">
+              <button class="btn-outline btn-details" data-dish-id="chicken_mandi" id="details-chicken-mandi">Discover Details</button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- The Experience Section -->
+    <section id="experience">
+      <div class="section-header reveal">
+        <span class="section-subtitle">A Sensory Hospitality Journey</span>
+        <h2 class="section-title title-royal line-reveal-wrapper"><span class="line-reveal">THE EXPERIENCE</span></h2>
+        <div class="section-line-divider"></div>
+      </div>
+
+      <div class="experience-layout">
+        
+        <!-- Experience 1: Charcoal cooking -->
+        <div class="experience-card reveal">
+          <div class="experience-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="48" height="48" fill="none" stroke="url(#iconGold)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <defs>
+                <linearGradient id="iconGold" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#9E7B54" />
+                  <stop offset="50%" stop-color="#C5A880" />
+                  <stop offset="100%" stop-color="#83623C" />
+                </linearGradient>
+              </defs>
+              <path d="M12 36 C12 44, 52 44, 52 36 Z" />
+              <line x1="8" y1="36" x2="56" y2="36" />
+              <path d="M24 41 L24 48 M40 41 L40 48" />
+              <path d="M16 41 L10 54 C9 56, 12 58, 14 56 L18 50" />
+              <path d="M48 41 L54 54 C55 56, 52 58, 50 56 L46 50" />
+              <path d="M32 41 L32 58 M26 58 L38 58" />
+              <circle cx="24" cy="32" r="2" fill="url(#iconGold)" />
+              <circle cx="32" cy="30" r="2.5" fill="url(#iconGold)" />
+              <circle cx="40" cy="33" r="2" fill="url(#iconGold)" />
+              <circle cx="28" cy="34" r="1.5" fill="url(#iconGold)" />
+              <circle cx="36" cy="33" r="1.5" fill="url(#iconGold)" />
+              <path d="M22 26 C22 20, 26 18, 24 10" />
+              <path d="M32 24 C32 16, 36 14, 34 6" />
+              <path d="M42 26 C42 20, 38 18, 40 10" />
+            </svg>
+          </div>
+          <h3>Charcoal & Woodfire</h3>
+          <p>Every mandi dish is slow-cooked inside deep brick ovens heated exclusively by pure oak wood coals, preserving the earthen smokiness unique to traditional pit-roasting.</p>
+        </div>
+
+        <!-- Experience 2: Spices -->
+        <div class="experience-card reveal">
+          <div class="experience-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="48" height="48" fill="none" stroke="url(#iconGold)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M32 42 C16 42, 10 28, 14 18 C18 8, 28 16, 32 30" />
+              <path d="M32 42 C48 42, 54 28, 50 18 C46 8, 38 16, 32 30" />
+              <path d="M32 42 C24 24, 26 6, 32 6 C38 6, 40 24, 32 42 Z" />
+              <path d="M20 30 C12 24, 14 10, 22 12 C28 14, 28 24, 28 30" opacity="0.7" />
+              <path d="M44 30 C52 24, 50 10, 42 12 C36 14, 36 24, 36 30" opacity="0.7" />
+              <path d="M32 42 L32 58 M28 58 L36 58" />
+              <path d="M32 26 C28 18, 22 14, 18 16" stroke-width="2" />
+              <circle cx="18" cy="16" r="1.5" fill="url(#iconGold)" />
+              <path d="M32 26 C32 14, 32 8, 32 8" stroke-width="2" />
+              <circle cx="32" cy="8" r="1.5" fill="url(#iconGold)" />
+              <path d="M32 26 C36 18, 42 14, 46 16" stroke-width="2" />
+              <circle cx="46" cy="16" r="1.5" fill="url(#iconGold)" />
+            </svg>
+          </div>
+          <h3>Crafted Ingredients</h3>
+          <p>We source authentic black limes, rare saffron threads, cardamom pods, and organic long-grain rice directly from traditional regional growers to ensure flavor purity.</p>
+        </div>
+
+        <!-- Experience 3: Hospitality -->
+        <div class="experience-card reveal">
+          <div class="experience-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="48" height="48" fill="none" stroke="url(#iconGold)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="32" cy="8" r="4" />
+              <line x1="32" y1="12" x2="32" y2="16" />
+              <path d="M22 22 C22 16, 42 16, 42 22 Z" />
+              <path d="M22 22 L16 38 L22 48 L42 48 L48 38 L42 22 Z" />
+              <line x1="22" y1="22" x2="22" y2="48" />
+              <line x1="42" y1="22" x2="42" y2="48" />
+              <line x1="32" y1="16" x2="32" y2="48" />
+              <path d="M32 26 L27 33 L32 40 L37 33 Z" />
+              <circle cx="32" cy="33" r="1.5" fill="url(#iconGold)" />
+              <path d="M20 48 C20 52, 44 52, 44 48 Z" />
+              <path d="M28 52 L26 58 L38 58 L36 52" />
+              <line x1="10" y1="33" x2="6" y2="33" opacity="0.6" />
+              <line x1="54" y1="33" x2="58" y2="33" opacity="0.6" />
+              <line x1="14" y1="23" x2="10" y2="19" opacity="0.6" />
+              <line x1="50" y1="23" x2="54" y2="19" opacity="0.6" />
+              <line x1="14" y1="43" x2="10" y2="47" opacity="0.6" />
+              <line x1="50" y1="43" x2="54" y2="47" opacity="0.6" />
+            </svg>
+          </div>
+          <h3>Royal Hospitality</h3>
+          <p>Dine in luxury chambers designed with architectural stone arches, warm brass lamps, and plush floor majlis cushion seating tailored for legendary gatherings.</p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Gallery Section (Cinematic Large Grid) -->
+    <section id="gallery">
+      <div class="section-header reveal">
+        <span class="section-subtitle">Visual Moments</span>
+        <h2 class="section-title title-royal line-reveal-wrapper"><span class="line-reveal">GALLERY</span></h2>
+        <div class="section-line-divider"></div>
+      </div>
+
+      <div class="gallery-grid reveal">
+        
+        <!-- Full-bleed large item -->
+        <div class="gallery-item gallery-item-span2">
+          <img src="ambience.png" alt="Sultan's Feast Dining Chambers">
+          <div class="gallery-overlay"></div>
+          <div class="gallery-caption">
+            <h4>The Royal Feast Chamber</h4>
+            <p>Ambiance</p>
+          </div>
+        </div>
+
+        <!-- Standard item 1 -->
+        <div class="gallery-item gallery-item-standard">
+          <img src="hero.png" alt="Preparing the Mandi Tray">
+          <div class="gallery-overlay"></div>
+          <div class="gallery-caption">
+            <h4>The Grand Feast Tray</h4>
+            <p>Culinary</p>
+          </div>
+        </div>
+
+        <!-- Standard item 2 -->
+        <div class="gallery-item gallery-item-standard">
+          <img src="dish_lamb.png" alt="Australian Lamb Shoulder Mandi close-up">
+          <div class="gallery-overlay"></div>
+          <div class="gallery-caption">
+            <h4>Succulent Slow Roasting</h4>
+            <p>Detail</p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Reserve Section (Minimalist luxury) -->
+    <section id="reserve">
+      <div class="reserve-container reveal">
+        
+        <div class="reserve-header">
+          <span class="section-subtitle">Reservations</span>
+          <h2 class="section-title title-royal line-reveal-wrapper"><span class="line-reveal">SECURE A PLACEMENT</span></h2>
+          <div class="section-line-divider" style="margin: 25px auto 0;"></div>
+        </div>
+
+        <div class="reserve-form-container">
+          <form class="reserve-form" id="reservations-form">
+            
+            <div class="form-group">
+              <label for="name">Full Name</label>
+              <input type="text" id="name" placeholder="Sultan Al-Mansoor" required>
+            </div>
+            
+            <div class="form-group">
+              <label for="email">Email Address</label>
+              <input type="email" id="email" placeholder="sultan@court.com" required>
+            </div>
+            
+            <div class="form-group">
+              <label for="date">Select Date</label>
+              <input type="date" id="date" required>
+            </div>
+            
+            <div class="form-group">
+              <label for="time">Select Time Slot</label>
+              <select id="time" required>
+                <option value="" disabled selected>Select dining time</option>
+                <option value="12:00 PM">12:00 PM (Lunch)</option>
+                <option value="2:00 PM">2:00 PM (Lunch)</option>
+                <option value="6:30 PM">6:30 PM (Dinner Court)</option>
+                <option value="8:30 PM">8:30 PM (Dinner Court)</option>
+                <option value="10:00 PM">10:00 PM (Late Dining)</option>
+              </select>
+            </div>
+            
+            <div class="form-group">
+              <label for="guests">Number of Guests</label>
+              <select id="guests" required>
+                <option value="" disabled selected>Select table size</option>
+                <option value="2">2 Guests (Duet Seating)</option>
+                <option value="4">4 Guests (Standard Table)</option>
+                <option value="6">6 Guests (Pavilion Seating)</option>
+                <option value="8">8+ Guests (Royal Divan Banquet)</option>
+              </select>
+            </div>
+            
+            <div class="form-group">
+              <label for="chamber">Seating Style</label>
+              <select id="chamber" required>
+                <option value="main">Main Al-Haram Lounge</option>
+                <option value="traditional">Traditional Floor Cushion Majlis</option>
+                <option value="private">Private Sultan Suite</option>
+              </select>
+            </div>
+
+            <div class="form-group form-group-full">
+              <label for="notes">Special Culinary Requests</label>
+              <textarea id="notes" rows="3" placeholder="Dietary restrictions, allergies, or request for custom meat cuts..."></textarea>
+            </div>
+
+            <button type="submit" class="btn-gold" id="booking-submit-btn">Request Reservation</button>
+            
+            <div class="form-message" id="reservation-message"></div>
+          </form>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Detailed Food Item Lore Overlay Modal -->
+  <div class="modal-overlay" id="dish-detail-modal">
+    <div class="modal-container">
+      <button class="btn-close-modal" id="modal-close-btn" aria-label="Close details modal"><i class="fas fa-times"></i></button>
+      
+      <div class="modal-grid">
+        <div class="modal-img-wrapper">
+          <img src="" alt="" class="modal-img">
+        </div>
+        <div class="modal-body">
+          <span class="modal-tag">Signature Selection</span>
+          <h3 class="modal-title title-royal">Dish Title</h3>
+          <span class="modal-price">$0.00</span>
+          
+          <p class="modal-desc">Detailed recipe explanation and wood-cooking background.</p>
+          
+          <div class="modal-details">
+            <div class="modal-detail-row">
+              <span>Cooking Method</span>
+              <span>Slow Smoked</span>
+            </div>
+            <div class="modal-detail-row">
+              <span>Spice Profile</span>
+              <span>Mild</span>
+            </div>
+            <div class="modal-detail-row">
+              <span>Portioning</span>
+              <span>Serves 2</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer Section -->
+  <footer>
+    <div class="footer-grid">
+      
+      <div class="footer-info">
+        <div class="footer-logo">
+          <img src="logo.png" alt="Sultan's Feast Royal Logo">
+        </div>
+        <p class="footer-desc">Reinventing traditional Arabian pit-smoked mandi for the modern epicurean. Experience authentic wood-fired gastronomy inside our luxury dining chambers.</p>
+        <div class="footer-socials">
+          <a href="#" class="social-link" aria-label="Follow us on Instagram"><i class="fab fa-instagram"></i></a>
+          <a href="#" class="social-link" aria-label="Follow us on Facebook"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" class="social-link" aria-label="Subscribe to our YouTube"><i class="fab fa-youtube"></i></a>
+        </div>
+      </div>
+
+      <div class="footer-column">
+        <h4>Navigation</h4>
+        <ul class="footer-links">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#story">About Us</a></li>
+          <li><a href="#menu">Menu</a></li>
+          <li><a href="#experience">Experience</a></li>
+          <li><a href="#gallery">Gallery</a></li>
+          <li><a href="#reserve">Contact Us</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-column">
+        <h4>Contact Court</h4>
+        <div class="footer-contacts">
+          <div class="footer-contact-item">
+            <i class="fas fa-location-dot"></i>
+            <span>12 Al-Sultan Palace Avenue, Luxury Dining District</span>
+          </div>
+          <div class="footer-contact-item">
+            <i class="fas fa-phone"></i>
+            <span>+1 (800) 900-FEAST</span>
+          </div>
+          <div class="footer-contact-item">
+            <i class="fas fa-envelope"></i>
+            <span>reservations@sultansfeast.com</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+      <span>&copy; 2026 Sultan's Feast. All rights reserved. Designed for elite Arabian gastronomy.</span>
+      <div class="footer-bottom-links">
+        <a href="#">Privacy Mandate</a>
+        <a href="#">Royal Terms</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Interactive logic scripts -->
+  <script src="app.js"></script>
+</body>
+</html>
