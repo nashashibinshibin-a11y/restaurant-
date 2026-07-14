@@ -106,6 +106,7 @@ function initPreloaderAndIntro() {
   let targetFrameIndex = 0;
   let currentFrameIndex = 0;
   let renderedFrameIndex = -1;
+  let isLooping = false;
 
   // Resize canvas covering viewport width/height
   function resizeCanvas() {
@@ -164,7 +165,8 @@ function initPreloaderAndIntro() {
   function drawFrame(index) {
     const img = images[index];
     if (img && img.naturalWidth > 0 && img.naturalHeight > 0) {
-      drawImageProp(ctx, img, 0, 0, canvas.width, canvas.height);
+      const offsetY = activeIsMobile ? 0.85 : 0.5;
+      drawImageProp(ctx, img, 0, 0, canvas.width, canvas.height, 0.5, offsetY);
     }
   }
 
@@ -276,14 +278,31 @@ function initPreloaderAndIntro() {
   }
 
   function renderLoop() {
-    // Smoothly interpolate currentFrameIndex towards targetFrameIndex for cinematic inertia
-    const diff = targetFrameIndex - currentFrameIndex;
-    
-    if (Math.abs(diff) < 0.01) {
-      currentFrameIndex = targetFrameIndex;
+    const loopStart = activeIsMobile ? 210 : 250;
+    const loopEnd = totalFrames - 1;
+    const isAtEnd = (targetFrameIndex >= totalFrames - 5);
+
+    if (isAtEnd) {
+      if (!isLooping) {
+        isLooping = true;
+        currentFrameIndex = loopStart;
+      }
+      
+      // Advance slowly (approx. 0.22 frames per loop tick) to loop rising steam
+      currentFrameIndex += 0.22;
+      if (currentFrameIndex > loopEnd) {
+        currentFrameIndex = loopStart;
+      }
     } else {
-      // Lerp factor of 0.08 produces beautiful fluid motion transitions
-      currentFrameIndex += diff * 0.08;
+      isLooping = false;
+      
+      // Smoothly interpolate currentFrameIndex towards targetFrameIndex for cinematic inertia
+      const diff = targetFrameIndex - currentFrameIndex;
+      if (Math.abs(diff) < 0.01) {
+        currentFrameIndex = targetFrameIndex;
+      } else {
+        currentFrameIndex += diff * 0.08;
+      }
     }
 
     const roundedIndex = Math.round(currentFrameIndex);

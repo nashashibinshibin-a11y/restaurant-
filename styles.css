@@ -1719,17 +1719,49 @@ footer {
 @media (max-width: 768px) {
   header {
     padding: 20px 24px;
+    align-items: center;
   }
   
   header.scrolled {
     padding: 12px 24px;
   }
   
+  .logo-container {
+    height: 48px; /* 35% larger than baseline 36px */
+  }
+  
+  header.scrolled .logo-container {
+    height: 40px; /* 35% larger than baseline 30px */
+  }
+  
+  .brand-emblem {
+    height: 48px;
+  }
+  
+  .brand-wordmark {
+    height: 16px;
+  }
+  
+  header.scrolled .brand-emblem {
+    height: 40px;
+  }
+  
+  header.scrolled .brand-wordmark {
+    height: 13px;
+  }
+  
   .menu-toggle {
-    display: block;
-    font-size: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 48px; /* Perfect vertical alignment with the logo */
+    font-size: 22px;
     z-index: 1002;
     transition: transform 0.4s var(--ease-luxury);
+  }
+  
+  header.scrolled .menu-toggle {
+    height: 40px;
   }
   
   .btn-header-reserve {
@@ -1747,8 +1779,9 @@ footer {
     -webkit-backdrop-filter: blur(20px);
     z-index: 999;
     display: flex;
-    align-items: center;
+    align-items: flex-start; /* Push content to top with padding */
     justify-content: center;
+    padding-top: 150px; /* Increased top spacing */
     transition: left 0.6s var(--ease-luxury);
   }
   
@@ -1806,27 +1839,39 @@ footer {
     background: linear-gradient(to top, rgba(5, 5, 5, 0.95) 0%, rgba(5, 5, 5, 0.6) 50%, rgba(5, 5, 5, 0.35) 100%);
   }
   
+  .hero-eyebrow-container {
+    margin-bottom: 32px; /* Increased spacing */
+  }
+  
   .hero-title {
-    font-size: 42px;
-    line-height: 1.15;
+    font-size: 46px; /* Slightly larger typography */
+    line-height: 1.25; /* Refined breathing room */
+    margin-bottom: 35px; /* Increased spacing */
   }
   
   .hero-desc {
     font-size: 15px;
-    margin-bottom: 30px;
-    max-width: 100%;
+    line-height: 2.0; /* Improved readability */
+    margin-bottom: 45px; /* Increased spacing */
+    max-width: 440px; /* Constrained width side margins */
+    color: #dfdcd3;
   }
   
   .hero-buttons {
     flex-direction: column;
     width: 100%;
     max-width: 320px;
-    gap: 15px;
+    gap: 20px; /* Increased vertical spacing */
   }
   
   .hero-buttons .btn-rect {
     width: 100%;
-    padding: 16px 20px;
+    padding: 18px 24px; /* Increased height for premium feel */
+  }
+  
+  .hero-buttons .btn-outline {
+    border-color: rgba(197, 168, 128, 0.85); /* Refined border for high contrast */
+    background: rgba(7, 7, 7, 0.45); /* Soft backdrop contrast overlay */
   }
   
   section {
@@ -1903,7 +1948,7 @@ footer {
 
 @media (max-width: 480px) {
   .hero-title {
-    font-size: 34px;
+    font-size: 36px;
   }
   
   .section-title {
@@ -1916,25 +1961,5 @@ footer {
 
   .signature-img-wrapper {
     height: 280px;
-  }
-  
-  .brand-logo-horizontal {
-    gap: 8px;
-  }
-  
-  .brand-emblem {
-    height: 36px;
-  }
-  
-  .brand-wordmark {
-    height: 12px;
-  }
-  
-  header.scrolled .brand-emblem {
-    height: 30px;
-  }
-  
-  header.scrolled .brand-wordmark {
-    height: 10px;
   }
 }
