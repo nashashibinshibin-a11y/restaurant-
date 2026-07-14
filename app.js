@@ -99,16 +99,17 @@ function initPreloaderAndIntro() {
   const images = [];
   let loadedCount = 0;
   let targetFrameIndex = 0;
+  let currentFrameIndex = 0;
   let renderedFrameIndex = -1;
 
   // Resize canvas covering viewport width/height
   function resizeCanvas() {
-    const dpr = window.devicePixelRatio || 1;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
     canvas.width = window.innerWidth * dpr;
     canvas.height = window.innerHeight * dpr;
     
     // Immediately redraw current frame on resize
-    drawFrame(targetFrameIndex);
+    drawFrame(renderedFrameIndex >= 0 ? renderedFrameIndex : 0);
   }
 
   window.addEventListener('resize', resizeCanvas);
@@ -264,8 +265,20 @@ function initPreloaderAndIntro() {
   }
 
   function renderLoop() {
-    if (renderedFrameIndex !== targetFrameIndex) {
-      renderedFrameIndex = targetFrameIndex;
+    // Smoothly interpolate currentFrameIndex towards targetFrameIndex for cinematic inertia
+    const diff = targetFrameIndex - currentFrameIndex;
+    
+    if (Math.abs(diff) < 0.01) {
+      currentFrameIndex = targetFrameIndex;
+    } else {
+      // Lerp factor of 0.08 produces beautiful fluid motion transitions
+      currentFrameIndex += diff * 0.08;
+    }
+
+    const roundedIndex = Math.round(currentFrameIndex);
+
+    if (renderedFrameIndex !== roundedIndex) {
+      renderedFrameIndex = roundedIndex;
       drawFrame(renderedFrameIndex);
     }
     requestAnimationFrame(renderLoop);
