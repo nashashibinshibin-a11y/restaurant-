@@ -95,7 +95,12 @@ function initPreloaderAndIntro() {
   }
 
   const ctx = canvas.getContext('2d');
-  const totalFrames = 278;
+  const isMobileViewport = () => window.innerWidth <= 768;
+  const activeIsMobile = isMobileViewport();
+  
+  const totalFrames = activeIsMobile ? 237 : 278;
+  const imageFolder = activeIsMobile ? 'hero section/logo/hero section mobile' : 'hero section';
+  const imageExtension = activeIsMobile ? 'jpg' : 'png';
   const images = [];
   let loadedCount = 0;
   let targetFrameIndex = 0;
@@ -112,7 +117,13 @@ function initPreloaderAndIntro() {
     drawFrame(renderedFrameIndex >= 0 ? renderedFrameIndex : 0);
   }
 
-  window.addEventListener('resize', resizeCanvas);
+  window.addEventListener('resize', () => {
+    if (isMobileViewport() !== activeIsMobile) {
+      window.location.reload();
+    } else {
+      resizeCanvas();
+    }
+  });
 
   // Math cover function for Canvas images
   function drawImageProp(ctx, img, x, y, w, h, offsetX, offsetY) {
@@ -165,7 +176,7 @@ function initPreloaderAndIntro() {
     onPreloadComplete();
   }, 12000);
 
-  // Preload all 278 PNG frames in sequence (no load race conditions)
+  // Preload all frames in sequence based on viewport type
   function startPreloading() {
     for (let i = 1; i <= totalFrames; i++) {
       const img = new Image();
@@ -188,14 +199,14 @@ function initPreloaderAndIntro() {
       
       img.onerror = () => {
         loadedCount++;
-        console.error(`Failed to load ezgif-frame-${frameNum}.png`);
+        console.error(`Failed to load ${imageFolder}/ezgif-frame-${frameNum}.${imageExtension}`);
         if (loadedCount === totalFrames) {
           onPreloadComplete();
         }
       };
       
-      // 3. Set src to start downloading (PNG with hyphens)
-      img.src = `hero section/ezgif-frame-${frameNum}.png`;
+      // 3. Set src to start downloading
+      img.src = `${imageFolder}/ezgif-frame-${frameNum}.${imageExtension}`;
     }
   }
 
